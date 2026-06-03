@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.psb.autotestframework'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    maven { url "$atMavenGroupUrl" }
+    maven { url "$mvnProxyUrl" }
+}
+
+dependencies {
+    testImplementation('org.springframework.boot:spring-boot-starter-test:2.6.3')
+
+    testImplementation("com.codeborne:selenide:6.2.1") {
+        exclude group: 'com.fasterxml.jackson.core'
+    }
+
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-params:${junitVersion}"
+    testImplementation "org.junit.platform:junit-platform-launcher:1.8.2"
+
+    testImplementation "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+}
+
+test {
+    useJUnitPlatform()
+}

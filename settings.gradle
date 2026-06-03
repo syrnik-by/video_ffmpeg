@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        maven { url "$atMavenGroupUrl" }
+        maven { url "$mvnProxyUrl" }
+        maven {
+            url 'https://nexus-external/repository/plugins.gradle.org-proxy/'
+        }
+    }
+}
+
+rootProject.name = 'video_ffmpeg'
+
